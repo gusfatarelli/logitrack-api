@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: logitrack-api
+  datasource:
+    # H2 em memória pra rodar sem instalar nada. Pra usar Postgres, suba com o profile "postgres".
+    url: jdbc:h2:mem:logitrack;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  jackson:
+    time-zone: America/Sao_Paulo
+
+server:
+  port: ${PORT:8080}
+
+app:
+  jwt:
+    # em produção isso vem de variável de ambiente, nunca fica fixo no código
+    segredo: ${JWT_SEGREDO:troque-este-segredo-em-producao-logitrack-2026}
+    validade-horas: 8
+  cors:
+    origens: ${CORS_ORIGENS:http://localhost:5173}
+  usuario-demo:
+    email: ${USUARIO_DEMO_EMAIL:operador@logitrack.dev}
+    senha: ${USUARIO_DEMO_SENHA:logitrack123}
+  dados-exemplo: ${DADOS_EXEMPLO:true}
